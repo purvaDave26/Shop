@@ -6,3 +6,8 @@ export type ProductRespons={
     age:number,
     isActive:boolean,
 }
+export type Quotes={
+    id:number,
+    quote:string,
+    author:string
+}
