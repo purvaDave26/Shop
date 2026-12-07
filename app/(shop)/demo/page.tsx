@@ -1,11 +1,13 @@
-import getProducts, { deleteData } from "@/lib/api"
 
-export default async function DemoPage(){
+import { Suspense } from "react";
+import getProducts from "@/lib/api";
 
-    const productData=await getProducts()
-    return(
+async function ProductTable() {
+    const productData = await getProducts();
+
+    return (
         <main>
-             <div className="overflow-x-auto">
+            <div className="overflow-x-auto">
                 <table className="w-full border-collapse border border-gray-300">
                     <thead className="bg-gray-200">
                         <tr>
@@ -25,13 +27,25 @@ export default async function DemoPage(){
                                 <td className="border p-3">{p.name}</td>
                                 <td className="border p-3">{p.age}</td>
                                 <td className="border p-3">{p.email}</td>
-                              <td className="border p-3">{p.isActive ? "Active" : "Inactive"}</td>
-                              {/* <td className="border p-3"><button onClick={deleteData(p._id)}>delete</button></td> */}
+                                <td className="border p-3">
+                                    {p.isActive ? "Active" : "Inactive"}
+                                </td>
+                                <td className="border p-3">
+                                    Delete
+                                </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
             </div>
         </main>
-    )
+    );
+}
+
+export default function DemoPage() {
+    return (
+        <Suspense fallback={<p className="p-6">Loading users...</p>}>
+            <ProductTable />
+        </Suspense>
+    );
 }

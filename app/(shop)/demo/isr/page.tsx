@@ -1,23 +1,16 @@
-
-import { getRandomQuote } from "@/lib/api"
-import { cacheLife } from "next/cache"
-
-// export const revalidate=10
-
-export default async function IsrPage(){
-    "use cache"
-    cacheLife({
-        revalidate:20
-    })
-    const quote=await getRandomQuote()
-    const time=new Date().toLocaleString("en-IN")
-    return (
-    <main className="p-8">
-        <h1 className="text-2xl font-bold">isr page</h1>
-        <p className="mt-2">page creation time ={time}</p>
-        <p className="mt-4 italic">{quote.quote}</p>
-        <p className="mt-4 bold">{quote.author}</p>
-        
+import { cacheLife } from "next/cache";
+import { getRandomQuote } from "@/lib/api";
+export default async function IsrPage() {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 10, expire: 3600 });
+  const data = await getRandomQuote();
+  const time = new Date().toLocaleTimeString();
+  return (
+    <main className="p-6">
+      <h1 className="text-xl font-bold">ISR (10s)</h1>
+      <p>{data.quote}</p>
+      <p>- {data.author}</p>
+      <p>Time: {time}</p>
     </main>
-    )
+  );
 }

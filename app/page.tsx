@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div>
-      <h1>Hello</h1>
-    </div>
+    <main className="p-8">
+      <h1 className="text-3xl font-bold">HEllo</h1>
+    </main>
   );
 }

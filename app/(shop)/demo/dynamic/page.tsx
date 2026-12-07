@@ -1,28 +1,54 @@
+// import { Suspense } from "react";
+// import { connection } from "next/server";
+// import { getRandomQuote } from "@/lib/api";
+// async function DynamicQuote() {
+//   await connection();
+//   const data = await getRandomQuote();
+//   const time = new Date().toLocaleTimeString();
+//   return (
+//     <main className="p-6">
+//       <h1 className="text-xl font-bold">Dynamic</h1>
+//       <p>{data.quote}</p>
+//       <p>- {data.author}</p>
+//       <p>Time: {time}</p>
+//     </main>
+//   );
+// }
+// export default function DynamicPage() {
+//   return (
+//     <Suspense fallback={<p className="p-6">Loading...</p>}>
+//       <DynamicQuote />
+//     </Suspense>
+//   );
+// }
+
+
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getRandomQuote } from "@/lib/api";
+export const instant = false;
 
-async function Quote() {
-  await connection();
-  const quote = await getRandomQuote();
-  const time = new Date().toLocaleTimeString("en-IN");
+async function DynamicQuote() {
+    await connection();
 
-  return (
-    <>
-      <p className="mt-2">Page banne ka time: {time}</p>
-      <p className="mt-4 italic">{quote.quote}</p>
-      <p className="mt-4 font-bold">{quote.author}</p>
-    </>
-  );
+    const data = await getRandomQuote();
+    const time = new Date().toLocaleTimeString();
+
+    return (
+        <main className="p-6">
+            <h1 className="text-xl font-bold">Dynamic</h1>
+            <p>{data.quote}</p>
+            <p>- {data.author}</p>
+            <p>Time: {time}</p>
+        </main>
+    );
 }
 
 export default function DynamicPage() {
-  return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Dynamic Page</h1>
-      <Suspense fallback={<p>Loading...</p>}>
-        <Quote />
-      </Suspense>
-    </main>
-  );
+    return (
+        <Suspense fallback={<p className="p-6">Loading...</p>}>
+            <DynamicQuote />
+        </Suspense>
+    );
 }
+
