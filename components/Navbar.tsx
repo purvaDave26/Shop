@@ -9,6 +9,8 @@ export default function Navbar()
             <Navlink href="/about">About</Navlink>
             <Navlink href="/product">Product</Navlink>
             <Navlink href="/demo">Demo</Navlink>
+            <Navlink href="/users">Users</Navlink>
+            <Navlink href="/list">User List</Navlink>
         </nav>
     )
 }

@@ -11,3 +11,13 @@ export type Quotes={
     quote:string,
     author:string
 }
+
+
+export type UserType={
+    _id:string,
+    name:string,
+    email:string,
+    age:number,
+    password:string,
+    isActive:boolean
+}
