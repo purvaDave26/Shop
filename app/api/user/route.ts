@@ -28,10 +28,10 @@ export async function GET(req=NextRequest) {
 
 export async function POST(req:NextRequest) {
     
-    const body = await req.json()
+    // const body = await req.json()
     await connectDB()
 
-        // const body = await req.json()
+        //  const body = await req.json()
        const { firstName, lastName, email, password ,age,status} = await req.json()
         const hashpassword= await bcrypt.hash(password,10)
          const savedUser = await User.create({firstName,lastName,email,password:hashpassword,age,status})
